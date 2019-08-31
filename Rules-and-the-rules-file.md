@@ -1,0 +1,364 @@
+This page describes the CPILint rules file and the individual rules supported by the tool.
+
+# The rules file
+
+Every time you run CPILint, you point the tool to a rules file, containing the rules you want your integration flows to comply with. The rules file is a simple XML document. Here is an example:
+
+```xml
+<?xml version="1.0"?>
+<cpilint>
+    <rules>
+        <iflow-description-required/>
+    </rules>
+</cpilint>
+```
+
+In this example, the rules file contains only a single rule: IflowDescriptionRequired. To comply with this rule, an integration flow must have a description.
+
+Some rules need further configuration. Here is an example of such a rule:
+
+```xml
+<?xml version="1.0"?>
+<cpilint>
+    <rules>
+        <disallowed-scripting-languages>
+            <disallow>javascript</disallow>
+        </disallowed-scripting-languages>
+    </rules>
+</cpilint>
+```
+
+In order to comply with this ScriptingLanguages rule, an integration flow cannot contain any JavaScript resources.
+
+# Rules supported by CPILint
+
+Below you will find a description of all the rules supported by CPILint in the current release.
+
+## CleartextBasicAuthNotAllowed
+
+In order to comply with this rule, an integration flow cannot contain receiver channels, that are configured with basic authentication over unencrypted HTTP.
+
+The rule is configured as follows:
+
+```xml
+<cleartext-basic-auth-not-allowed/>
+```
+
+The rule checks the following adapters:
+
+* HTTP
+* OData
+* IDoc
+* SOAP
+* XI
+
+Receiver channels that go through Cloud Connector do not trigger this rule.
+
+## MatchingProcessDirectChannelsRequired
+
+This rule ensures that for every ProcessDirect receiver channel, there is a sender channel with the same address.
+
+The rule is configured as follows:
+
+```xml
+<matching-process-direct-channels-required/>
+```
+
+If the channel address is configured dynamically, i.e. if it contains a Simple expression, the channel is ignored by the rule.
+
+## MultiConditionTypeRoutersNotAllowed
+
+To comply with this rule, an integration flow cannot contain Router steps configured with both XML and non-XML conditions.
+
+The rule is configured as follows:
+
+```xml
+<multi-condition-type-routers-not-allowed/>
+```
+
+## ReceiverAdapters
+
+Using this rule, you can make sure that only specific receiver adapters are used in your integration flows.
+
+The rule can be configured in two different ways. To specify an allow list of receiver adapters, configure the rule as follows:
+
+```xml
+<allowed-receiver-adapters>
+    <allow>odata</allow>
+    <allow>soap</allow>
+    <allow>rfc</allow>
+</allowed-receiver-adapters>
+```
+Any receiver adapter not listed is not allowed. To instead specify a deny list of receiver adapters, configure the rule as follows:
+
+```xml
+<disallowed-receiver-adapters>
+    <disallow>odata</disallow>
+    <disallow>soap</disallow>
+    <disallow>rfc</disallow>
+</disallowed-receiver-adapters>
+```
+
+Any adapter not listed is allowed.
+
+Here is the full list of adapter name values:
+
+* ariba
+* as4
+* facebook
+* odata
+* http
+* idoc
+* jdbc
+* ldap
+* mail
+* odc
+* processdirect
+* rfc
+* sftp
+* soap
+* successfactors
+* twitter
+* xi
+
+## ScriptingLanguages
+
+Using this rule, you can specify which scripting languages are allowed in your integration flows and which are not.
+
+The rule can be configured in two different ways. To specify an allow list of scripting languages, configure the rule as follows:
+
+```xml
+<allowed-scripting-languages>
+    <allow>groovy</allow>
+</allowed-scripting-languages>
+```
+
+Any scripting language not listed is not allowed. To instead specify a deny list of scripting langauges, configure the rule as follows:
+
+```xml
+<disallowed-scripting-languages>
+    <disallow>groovy</disallow>
+</disallowed-scripting-languages>
+```
+
+Any scripting language not listed is allowed.
+
+Here is the full list of scripting languages:
+
+* groovy
+* javascript
+
+## SenderAdapters
+
+Using this rule, you can make sure that only specific sender adapters are used in your integration flows.
+
+The rule can be configured in two different ways. To specify an allow list of sender adapters, configure the rule as follows:
+
+```xml
+<allowed-sender-adapters>
+    <allow>https</allow>
+    <allow>idoc</allow>
+    <allow>sftp</allow>
+</allowed-sender-adapters>
+```
+Any sender adapter not listed is not allowed. To instead specify a deny list of sender adapters, configure the rule as follows:
+
+```xml
+<disallowed-sender-adapters>
+    <disallow>https</disallow>
+    <disallow>idoc</disallow>
+    <disallow>sftp</disallow>
+</disallowed-sender-adapters>
+```
+
+Any adapter not listed is allowed.
+
+Here is the full list of adapter name values:
+
+* ariba
+* https
+* idoc
+* mail
+* odata
+* processdirect
+* sftp
+* soap
+* successfactors
+* xi
+
+## UnencryptedDataStoreWriteNotAllowed
+
+With this rule, you can make sure that all data store writes performed in your integration flows are encrypted.
+
+The rule is configured as follows:
+
+```xml
+<unencrypted-data-store-write-not-allowed/>
+```
+
+## UnencryptedEndpointsNotAllowed
+
+In order to comply with this rule, an integration flow cannot contain receiver channels, that are configured with unencrypted HTTP endpoints.
+
+The rule is configured as follows:
+
+```xml
+<unencrypted-endpoints-not-allowed/>
+```
+
+The rule checks the following adapters:
+
+* AS4
+* OData
+* HTTP
+* IDoc
+* SOAP
+* SuccessFactors
+* XI
+
+Receiver channels that go through Cloud Connector do not trigger this rule.
+
+## XsltVersions
+
+Using this rule, you can make sure that only specific XSLT versions are used in your integration flows.
+
+The rule can be configured in two different ways. To specify an allow list of XSLT versions, configure the rule as follows:
+
+```xml
+<allowed-xslt-versions>
+    <allow>2.0</allow>
+    <allow>3.0</allow>
+</allowed-xslt-versions>
+```
+
+Any XSLT version not listed is not allowed. To instead specify a deny list of XSLT versions, configure the rule as follows:
+
+```xml
+<disallowed-xslt-versions>
+    <disallow>1.0</disallow>
+</disallowed-xslt-versions>
+```
+
+Any XSLT version not listed is allowed.
+
+The supported XSLT version numbers are:
+
+* 1.0
+* 2.0
+* 3.0
+
+## ClientCertSenderChannelAuthNotAllowed
+
+To comply with this rule, an integration flow cannot contain sender channels with client certificates configured directly in the channel.
+
+The rule is configured as follows:
+
+```xml
+<client-cert-sender-channel-auth-not-allowed/>
+```
+
+The rule checks the following sender adapters:
+
+* HTTPS
+* IDoc
+* OData
+* SOAP
+* XI
+
+## CsrfProtectionRequired
+
+Using this rule, you can ensure that HTTPS sender channels in your integration flows all employ CSRF protection.
+
+The rule is configured as follows:
+
+```xml
+<csrf-protection-required/>
+```
+
+## MappingTypes
+
+Using this rule, you can make sure that only specific mapping types are used in your integration flows.
+
+The rule can be configured in two different ways. To specify an allow list of mapping types, configure the rule as follows:
+
+```xml
+<allowed-mapping-types>
+    <allow>message-mapping</allow>
+</allowed-mapping-types>
+```
+
+Any mapping type not listed is not allowed. To instead specify a deny list of mapping types, configure the rule as follows:
+
+```xml
+<disallowed-mapping-types>
+    <disallow>xslt-mapping</disallow>
+</disallowed-mapping-types>
+```
+
+Any mapping type not listed is allowed.
+
+The supported mapping type values are:
+
+* message-mapping
+* operation-mapping
+* xslt-mapping
+
+## JavaArchives
+
+Using this rule, you can specify which Java archives are allowed in your integration flows and which are not.
+
+The rule can be configured in two different ways. To specify an allow list of Java archives, configure the rule as follows:
+
+```xml
+<allowed-java-archives>
+    <allow>jsoup-*.jar</allow>
+</allowed-java-archives>
+```
+
+Any Java archive not listed is not allowed. If no Java archive names are specified, no archives are allowed. To instead specify a deny list of Java archives, configure the rule as follows:
+
+```xml
+<disallowed-java-archives>
+    <disallow>jsoup-*.jar</disallow>
+</disallowed-java-archives>
+```
+
+Any Java archive not listed is allowed.
+
+Wildcards are supported in archive names. * matches any number of characters (including no characters) and ? matches a single character.
+
+## IflowDescriptionRequired
+
+With this rule, you can ensure that all your integration flows have a description.
+
+The rule is configured as follows:
+
+```xml
+<iflow-description-required/>
+```
+
+## DuplicateResourcesNotAllowed
+
+With this rule, you can indicate that your integration flows should not contain duplicate resources, i.e. identical resources that appear in multiple integration flows.
+
+The rule is configured as follows:
+
+```xml
+<duplicate-resources-not-allowed>
+    <resource-type>groovy-script</resource-type>
+    <resource-type>javascript-script</resource-type>
+</duplicate-resources-not-allowed>
+```
+
+At least one resource type must be specified. The following resource type values are supported:
+
+* message-mapping
+* xslt-mapping
+* operation-mapping
+* javascript-script
+* groovy-script
+* java-archive
+* integration-flow
+* edmx 
+* wsdl 
+* xml-schema
