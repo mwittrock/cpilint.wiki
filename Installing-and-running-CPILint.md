@@ -17,7 +17,7 @@ Uncompress the downloaded ZIP archive to the location, where you want to install
 Uncompress the downloaded ZIP archive to the location, where you want to install CPILint. Then add the *bin* directory to your PATH variable, by editing the appropriate file (probably *.bash_profile* or *.profile*). Finally, run the following command to make the Bash launch script executable by your user:
 
 ```
-chmod <install dir>/bin/cpilint u+x
+chmod u+x <install dir>/bin/cpilint
 ```
 
 # Running CPILint on Windows, Linux and macOS
