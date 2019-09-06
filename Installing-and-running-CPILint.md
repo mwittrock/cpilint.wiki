@@ -6,17 +6,21 @@ The only requirement for running CPILint is that you have a Java 11 runtime inst
 
 # Download the latest release
 
-Please download the latest version from [GitHub](https://github.com/mwittrock/cpilint/releases).
+Please download the latest version from [GitHub](https://github.com/mwittrock/cpilint/releases/latest).
 
-# Extract the CPILint files
+# Installing on Windows
 
-Use your preferred ZIP tool to extract the contents of the archive to the location, where you want to install CPILint.
+Uncompress the downloaded ZIP archive to the location, where you want to install CPILint. Then add the *bin* directory to your PATH environment variable using the Control Panel.
 
-# Update your PATH system variable
+# Installing on Linux and macOS
 
-At the moment, CPILint only ships with a launch script for Windows. To be able to run this script from anywhere, add the CPILint *bin* directory to your PATH environment variable using the Control Panel.
+Uncompress the downloaded ZIP archive to the location, where you want to install CPILint. Then add the *bin* directory to your PATH variable, by editing the appropriate file (probably *.bash_profile* or *.profile*). Finally, run the following command to make the Bash launch script executable by your user:
 
-# Running CPILint on Windows
+```
+chmod <install dir>/bin/cpilint u+x
+```
+
+# Running CPILint on Windows, Linux and macOS
 
 Once the *bin* directory is in your PATH, you can run CPILint from the command line as follows:
 
@@ -26,10 +30,12 @@ cpilint <options>
 
 # Running CPILint in other environments
 
-A Bash launch script is on its way. Until then, you can run CPILint as follows:
+If you are in an environment, for which there is no launch script, you can still run CPILint. To do so, execute the following command:
 
 ```
 java -classpath "<install dir>/lib/*:<install dir>/logback" dk.mwittrock.cpilint.CliClient <options>
 ```
 
-Since this is a bit cumbersome, you might consider creating a Bash alias for the command, until we add a proper Bash launch script.
+# Uninstalling CPILint
+
+To remove CPILint from your system, merely delete the installation directory, and remove the *bin* directory from your PATH.
