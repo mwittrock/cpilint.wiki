@@ -22,7 +22,7 @@ chmod u+x <install dir>/bin/cpilint
 
 # The CPILINT_JAVA_HOME environment variable
 
-If you set the environment variable *CPILINT_JAVA_HOME* to point to a Java runtime, the launch scripts will use that runtime to execute CPILint. If the variable is not set, the scripts will use *JAVA_HOME* instead. If that variable is also not set, the launch scripts will assume that the *java* command is in the PATH.
+If you set the environment variable CPILINT_JAVA_HOME to point to a Java runtime, the launch scripts will use that runtime to execute CPILint. If the variable is not set, the scripts will use JAVA_HOME instead. If that variable is also not set, the launch scripts will assume that the *java* command is in the PATH.
 
 # Running CPILint on Windows, Linux and macOS
 
