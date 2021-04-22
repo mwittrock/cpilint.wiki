@@ -103,16 +103,23 @@ Any adapter not listed is allowed.
 
 Here is the full list of adapter name values:
 
+* amqp
 * ariba
+* as2
 * as4
+* elster
 * facebook
+* ftp
 * odata
 * http
 * idoc
 * jdbc
+* jms
+* kafka
 * ldap
 * mail
 * odc
+* openconnectors
 * processdirect
 * rfc
 * sftp
@@ -175,9 +182,15 @@ Any adapter not listed is allowed.
 
 Here is the full list of adapter name values:
 
+* amqp
 * ariba
+* as2
+* as4
+* ftp
 * https
 * idoc
+* jms
+* kafka
 * mail
 * odata
 * processdirect
@@ -208,6 +221,7 @@ The rule is configured as follows:
 
 The rule checks the following adapters:
 
+* AS2
 * AS4
 * OData
 * HTTP
@@ -259,6 +273,8 @@ The rule is configured as follows:
 
 The rule checks the following sender adapters:
 
+* AS2
+* AS4
 * HTTPS
 * IDoc
 * OData
