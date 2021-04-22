@@ -227,7 +227,6 @@ The rule checks the following adapters:
 * HTTP
 * IDoc
 * SOAP
-* SuccessFactors
 * XI
 
 Receiver channels that go through Cloud Connector do not trigger this rule.
