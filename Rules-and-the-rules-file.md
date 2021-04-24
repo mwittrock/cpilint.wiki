@@ -51,6 +51,8 @@ The rule checks the following adapters:
 * IDoc
 * SOAP
 * XI
+* AS2
+* AS4
 
 Receiver channels that go through Cloud Connector do not trigger this rule.
 
