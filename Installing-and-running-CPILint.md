@@ -40,6 +40,14 @@ If you are in an environment, for which there is no launch script, you can still
 java -classpath "<install dir>/lib/*:<install dir>/logback" dk.mwittrock.cpilint.CliClient <options>
 ```
 
+# Exit codes
+
+CPILint returns the following exit codes:
+
+* 0 if the inspection finished and found no issues
+* 1 if the inspection finished and at least one issue was found
+* 2 if there was an error and the inspection didn't finish
+
 # Uninstalling CPILint
 
 To remove CPILint from your system, merely delete the installation directory, and remove the *bin* directory from your PATH.
