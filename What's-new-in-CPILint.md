@@ -1,0 +1,23 @@
+This page lists the changes, new features and fixes introduced with each new version of CPILint.
+
+# Version 1.0.2 (released March 13th, 2021)
+
+## New features
+
+You can now use the CPILINT_JAVA_HOME environment variable to launch CPILint with a specific Java runtime.
+
+## Fixes
+
+CPILint now uses the public OData API when looking up all packages in the tenant.
+
+The Bash shell launch script now works as intended on macOS.
+
+# Version 1.0.1 (released September 6th, 2019)
+
+## New features
+
+There is now a Bash shell launch script for users running CPILint on Linux and macOS.
+
+# Version 1.0.0 (released August 31st, 2019)
+
+The initial release of CPILint.
