@@ -2,6 +2,8 @@ Welcome to the CPILint documentation wiki.
 
 At the moment, the following pages are available:
 
+* [[What's new in CPILint|What's-new-in-CPILint]]: What's new in each version of CPILint.
+
 * [[Installing and running CPILint|Installing-and-running-CPILint]]: Contains instructions on how to set up CPILint on your computer.
 
 * [[Rules and the rules file|Rules-and-the-rules-file]]: Read this page to understand the rules file and the rules supported by CPILint.
