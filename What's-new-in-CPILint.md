@@ -1,5 +1,35 @@
 This page lists the changes, new features and fixes introduced with each new version of CPILint.
 
+# Version 1.0.3 (released May 5th, 2021)
+
+## New features
+
+You can now use the -skip-drafts command-line option to not inspect draft iflows.
+
+You can now use the -skip-packages command-line option to skip certain packages when inspecting all iflows in a tenant.
+
+You can now use the -packages command-line option to inspect only the iflows in certain packages.
+
+## Compatibility changes
+
+The -retrieve-ids command-line option is now called -iflows.
+
+The -skip-ids command-line option is now called -skip-iflows.
+
+## Fixes
+
+Duplicate values of the command-line options -iflows and -skip-iflows no longer cause a Java exception at runtime.
+
+The following rules have been brought up to date with all adapters currently supported by SAP Cloud Integration:
+
+* SenderAdapters
+* ReceiverAdapters
+* ClientCertSenderChannelAuthNotAllowed
+* UnencryptedEndpointsNotAllowed
+* CleartextBasicAuthNotAllowed
+
+The CleartextBasicAuthNotAllowed rule now properly handles receiver adapters with multiple endpoints and authentication methods (like AS4).
+
 # Version 1.0.2 (released March 13th, 2021)
 
 ## New features
