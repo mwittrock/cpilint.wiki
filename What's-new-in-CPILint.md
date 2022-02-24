@@ -1,5 +1,25 @@
 This page lists the changes, new features and fixes introduced with each new version of CPILint.
 
+# Version 1.0.4 (released February 24th, 2022)
+
+## New features
+
+The new NamingConventions rule lets you check that your naming conventions are being followed.
+
+The tool now checks for newer versions, and lets you know if one is available.
+
+The rules file is now properly validated using an XML Schema.
+
+CPILint now ships with sample rules files.
+
+## Compatibility changes
+
+The -tmn-host command-line option is now called -host.
+
+## Fixes
+
+The DuplicateResourcesNotAllowed rule no longer crashes, when the tool exits and no iflows have been inspected.
+
 # Version 1.0.3 (released May 5th, 2021)
 
 ## New features
