@@ -7,3 +7,5 @@ At the moment, the following pages are available:
 * [[Installing and running CPILint|Installing-and-running-CPILint]]: Contains instructions on how to set up CPILint on your computer.
 
 * [[Rules and the rules file|Rules-and-the-rules-file]]: Read this page to understand the rules file and the rules supported by CPILint.
+
+* [[The NamingConventions rule|The-NamingConventions-rule]]: Documentation of the NamingConventions rule introduced in CPILint 1.0.4.
