@@ -18,10 +18,15 @@ A NamingConventions rule consists of three things:
 * The error message that will be displayed, if the naming convention is not followed
 * Which names to check
 
-The same naming rule can be applied to multiple names, and the &lt;apply-to&gt; element can therefore occur more than once. The following values are valid:
+The same naming rule can be applied to multiple names, and the &lt;apply-to&gt; element can therefore occur more than once. The valid values are listed below.
+
+Iflows:
 
 * iflow.name: The iflow's name
 * iflow.id: The iflow's ID
+
+Channels:
+
 * channel.name: All channel names, regardless of adapter type and direction
 * sender-channel.name: All sender channel names, regardless of adapter type
 * amqp-sender-channel.name: AMQP sender channel names
@@ -65,16 +70,22 @@ The same naming rule can be applied to multiple names, and the &lt;apply-to&gt; 
 * successfactors-receiver-channel.name: SuccessFactors receiver channel names
 * twitter-receiver-channel.name: Twitter receiver channel names
 * xi-receiver-channel.name: XI receiver channel names
+
+Flow steps:
+
 * mapping.name: All mapping step names, regardless of mapping type
-* message-mapping.name: All message mapping step names
-* xslt-mapping.name: All XSLT mapping step names
-* operation-mapping.name: All operation mapping step names
+* message-mapping.name: Message Mapping step names
+* xslt-mapping.name: XSLT mapping step names
+* operation-mapping.name: Operation mapping step names
 * script.name: All script steps regardless of language
-* groovy-script.name: All Groovy script step names
-* js-script.name: All JavaScript scrip step names
-* content-modifier.name: All content modifier step names
-* sender.name: All sender participant names
-* receiver.name: All receiver participant names
+* groovy-script.name: Groovy script step names
+* js-script.name: JavaScript script step names
+* content-modifier.name: Content modifier step names
+
+Participants:
+
+* sender.name: Sender participant names
+* receiver.name: Receiver participant names
 
 The &lt;scheme&gt; element describes the naming scheme that must be adhered to. It must contain exactly one of the following child elements:
 
