@@ -379,3 +379,7 @@ At least one resource type must be specified. The following resource type values
 * edmx 
 * wsdl 
 * xml-schema
+
+## NamingConventions
+
+The NamingConventions rule lets you check that your naming conventions for channels, flow steps etc. are being followed. For more information on this rule, please see [[its wiki page|The-NamingConventions-rule]].
