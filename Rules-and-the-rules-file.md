@@ -68,6 +68,8 @@ The rule is configured as follows:
 
 If the channel address is configured dynamically, i.e. if it contains a Simple expression, the channel is ignored by the rule.
 
+Please keep in mind that CPILint can only match ProcessDirect channels in the iflows you are inspecting. This means that if you only inspect a subset of the iflows in a tenant, and a ProcessDirect receiver channel's matching sender channel is not in that subset, CPILint will flag that as an issue, even though everything will work at runtime. Example: The receiver channel is in package A and the matching sender channel is in package B. If you only inspect package A, CPILint will flag an issue because the MatchingProcessDirectChannelsRequired rule doesn't see the iflows in package B. This behaviour is by design; the user has full control over which iflows will be inspected.
+
 ## MultiConditionTypeRoutersNotAllowed
 
 To comply with this rule, an integration flow cannot contain Router steps configured with both XML and non-XML conditions.
