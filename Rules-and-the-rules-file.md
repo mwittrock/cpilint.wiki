@@ -369,7 +369,7 @@ The rule is configured as follows:
 </duplicate-resources-not-allowed>
 ```
 
-At least one resource type must be specified. The following resource type values are supported:
+The following resource type values are supported:
 
 * message-mapping
 * xslt-mapping
@@ -381,6 +381,10 @@ At least one resource type must be specified. The following resource type values
 * edmx 
 * wsdl 
 * xml-schema
+
+If you do not specify any resource types, the rule will check all the supported resource types for duplicates.
+
+Please keep in mind that CPILint can only check for duplicates in the iflows you are inspecting. This means that if you only inspect a subset of the iflows in a tenant, and a duplicate resource exists in an iflow that is not in that subset, CPILint will not detect the issue. Example: An iflow in package A contains a Groovy script and an iflow in package B contains a copy of that script. If you only inspect package A, CPILint will not flag an issue because the DuplicateResourcesNotAllowed rule doesn't see the iflow in package B. This behaviour is by design; the user has full control over which iflows will be inspected.
 
 ## NamingConventions
 
