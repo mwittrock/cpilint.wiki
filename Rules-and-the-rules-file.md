@@ -377,7 +377,6 @@ The following resource type values are supported:
 * javascript-script
 * groovy-script
 * java-archive
-* integration-flow
 * edmx 
 * wsdl 
 * xml-schema
