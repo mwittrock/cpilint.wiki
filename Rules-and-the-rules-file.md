@@ -385,6 +385,8 @@ If you do not specify any resource types, the rule will check all the supported 
 
 Please keep in mind that CPILint can only check for duplicates in the iflows you are inspecting. This means that if you only inspect a subset of the iflows in a tenant, and a duplicate resource exists in an iflow that is not in that subset, CPILint will not detect the issue. Example: An iflow in package A contains a Groovy script and an iflow in package B contains a copy of that script. If you only inspect package A, CPILint will not flag an issue because the DuplicateResourcesNotAllowed rule doesn't see the iflow in package B. This behaviour is by design; the user has full control over which iflows will be inspected.
 
+Please also note that the DuplicateResourcesNotAllowed rule doesn't distinguish between resources that are used in the iflow and resources that have been added to the iflow but currently aren't in use. This means that duplicate resources will be flagged by the rule even if they are not currently in use.
+
 ## NamingConventions
 
 The NamingConventions rule lets you check that your naming conventions for channels, flow steps etc. are being followed. For more information on this rule, please see [[its wiki page|The-NamingConventions-rule]].
