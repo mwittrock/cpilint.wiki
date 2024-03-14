@@ -24,6 +24,20 @@ chmod u+x <install dir>/bin/cpilint
 
 If you set the environment variable CPILINT_JAVA_HOME to point to a Java runtime, the launch scripts will use that runtime to execute CPILint. If the variable is not set, the scripts will use JAVA_HOME instead. If that variable is also not set, the launch scripts will assume that the *java* command is in the PATH.
 
+# Validating your installation
+
+To check whether CPILint was installed correctly, open a new command line window and enter the following command:
+
+```
+cpilint -version
+```
+
+If everything has been set up correctly, you should see output similar to the following:
+
+```console
+CPILint version 1.0.4, copyright (c) 2019-2024 Morten N. Wittrock
+```
+
 # Running CPILint on Windows, Linux and macOS
 
 Once the *bin* directory is in your PATH, you can run CPILint from the command line as follows:
