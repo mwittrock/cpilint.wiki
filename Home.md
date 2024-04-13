@@ -1,3 +1,5 @@
+![CPILint logo](https://github.com/mwittrock/cpilint/blob/main/graphics/cpilint.png?raw=true)
+
 Welcome to the CPILint documentation wiki.
 
 At the moment, the following pages are available:
