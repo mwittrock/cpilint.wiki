@@ -144,7 +144,7 @@ The rule can be configured in two different ways. To specify an allow list of sc
 </allowed-scripting-languages>
 ```
 
-Any scripting language not listed is not allowed. To instead specify a deny list of scripting langauges, configure the rule as follows:
+Any scripting language not listed is not allowed. To instead specify a deny list of scripting languages, configure the rule as follows:
 
 ```xml
 <disallowed-scripting-languages>
