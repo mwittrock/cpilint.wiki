@@ -409,3 +409,27 @@ Please also note that the DuplicateResourcesNotAllowed rule doesn't distinguish 
 ## NamingConventions
 
 The NamingConventions rule lets you check that your naming conventions for channels, flow steps etc. are being followed. For more information on this rule, please see [[its wiki page|The-NamingConventions-rule]].
+
+## UserRoles
+
+The UserRoles rule lets you specify which user roles should and should not be used in sender channels that support user role authorization.
+
+The rule can be configured in two different ways. To specify an allow list of user roles, configure the rule as follows:
+
+```xml
+<allowed-user-roles>
+    <allow>ExampleRole</allow>
+    <allow>AnotherExampleRole</allow>
+</allowed-user-roles>
+```
+
+Any user role not listed is not allowed. To instead specify a deny list of user roles, configure the rule as follows:
+
+```xml
+<disallowed-user-roles>
+    <disallow>ExampleRole</disallow>
+    <disallow>AnotherExampleRole</disallow>
+</disallowed-user-roles>
+```
+
+Any user role not listed is allowed.
