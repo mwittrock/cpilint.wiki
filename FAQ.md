@@ -1,5 +1,3 @@
-# CPILint FAQ
-
 On this page, you can find answers to frequently asked questions about CPILint.
 
 ## Does CPILint work in both the Neo and Cloud Foundry environments?
