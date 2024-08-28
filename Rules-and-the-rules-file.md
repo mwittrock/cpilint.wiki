@@ -30,6 +30,25 @@ Some rules need further configuration. Here is an example of such a rule:
 
 In order to comply with this ScriptingLanguages rule, an integration flow cannot contain any JavaScript resources.
 
+# Importing rules files
+
+You can import the rules of one rules file into another rules file using the &lt;import> element. This lets you reuse, for instance, naming conventions that apply to the entire tenant, without having to duplicate them in your own rules file.
+
+Here is an example of importing a rules file:
+
+```xml
+<?xml version="1.0"?>
+<cpilint>
+    <imports>
+        <import src="another-rules-file.xml"/>
+    </imports>
+</cpilint>
+```
+
+The &lt;imports> element can contain multiple &lt;import> child elements. The path of the rules file to import can be absolute or relative. If it's relative, CPILint will locate the file relative to the importing rules file.
+
+A rules file can contain imports (in the &lt;imports> element), rules (in the &lt;rules> element) or both. If the &lt;imports> element is present, it must contain at least one &lt;import> child element. If the &lt;rules> element is present, it must contain at least one rule element.
+
 # Rules supported by CPILint
 
 Below you will find a description of all the rules supported by CPILint in the current release.
