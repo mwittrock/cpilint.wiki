@@ -1,5 +1,33 @@
 This page lists the changes, new features and fixes introduced with each new version of CPILint.
 
+# Version 1.0.5 (released August 29th, 2024)
+
+## New features
+
+CPILint now supports OAuth 2.0 for authorization in the Cloud Foundry environment.
+
+A rules file can now import rules from another rules file using the &lt;import> element.
+
+The NamingConventions rule supports 30 new names.
+
+The new UserRoles rule lets you specify which user roles should and should not be used in sender channels that support user role authorization.
+
+You can now use the -skipvercheck command-line option to not perform a version check when running CPILint.
+
+## Fixes
+
+Using the -files option and passing a file that is not an exported iflow no longer causes a crash.
+
+## Other updates
+
+The DuplicateResourcesNotAllowed rule now supports JSON resources.
+
+The project wiki now has an [FAQ page](https://github.com/mwittrock/cpilint/wiki/FAQ).
+
+The SenderAdapters and ReceiverAdapters rules now support all adapters (the ones released since CPILint version 1.0.4 were missing).
+
+The CPILint ASCII art is now 3D!
+
 # Version 1.0.4 (released February 24th, 2022)
 
 ## New features
