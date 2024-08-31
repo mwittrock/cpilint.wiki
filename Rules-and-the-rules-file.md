@@ -205,20 +205,28 @@ Any adapter not listed is allowed.
 
 Here is the full list of adapter name values:
 
+* advancedeventmesh
 * amqp
 * ariba
 * as2
 * as4
+* azurestorage
+* data store
+* dropbox
 * ftp
 * https
 * idoc
 * jms
 * kafka
 * mail
+* microsoft sharepoint
 * odata
 * processdirect
+* rabbitmq
 * sftp
+* slack
 * soap
+* splunk
 * successfactors
 * xi
 
