@@ -126,14 +126,17 @@ Any adapter not listed is allowed.
 
 Here is the full list of adapter name values:
 
+* advancedeventmesh
 * amqp
 * ariba
 * as2
 * as4
+* azurestorage
+* coupa
+* dropbox
 * elster
 * facebook
 * ftp
-* odata
 * http
 * idoc
 * jdbc
@@ -141,14 +144,25 @@ Here is the full list of adapter name values:
 * kafka
 * ldap
 * mail
+* mdi
+* microsoft sharepoint
+* netsuite
+* odata
 * odc
 * openconnectors
 * processdirect
+* rabbitmq
 * rfc
+* servicenow
 * sftp
+* slack
+* snowflake
 * soap
+* splunk
 * successfactors
+* sugarcrm
 * twitter
+* workday
 * xi
 
 ## ScriptingLanguages
