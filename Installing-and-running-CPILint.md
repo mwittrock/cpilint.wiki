@@ -35,8 +35,13 @@ cpilint -version
 If everything has been set up correctly, you should see output similar to the following:
 
 ```console
-CPILint version 1.0.4, copyright (c) 2019-2024 Morten N. Wittrock
+CPILint version 1.0.5, copyright (c) 2019-2024 Morten N. Wittrock
 ```
+To display usage information, run the following command:
+
+```
+cpilint -help
+``` 
 
 # Running CPILint on Windows, Linux and macOS
 
@@ -48,7 +53,7 @@ cpilint <options>
 
 # Running CPILint in other environments
 
-If you are in an environment, for which there is no launch script, you can still run CPILint. To do so, execute the following command:
+If you are in an environment with no launch script, you can still run CPILint. To do so, execute the following command:
 
 ```
 java -classpath "<install dir>/lib/*:<install dir>/logback" dk.mwittrock.cpilint.CliClient <options>
