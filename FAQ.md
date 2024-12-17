@@ -28,7 +28,7 @@ Please note that the hostname is only needed if you authenticate with a username
 
 # How do I create a service key for OAuth 2.0 authorization?
 
-In the SAP BTP Cockpit, you need to create an instance of the SAP Process Integration Runtime service with the "api" plan, the "WorkspacePackagesRead" role and the "Client Credentials" grant type. Then, create a service key for this instance of type "ClientId/Secret". The process is described in detail on the [SAP Help Portal](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/creating-service-instance-and-service-key-for-inbound-authentication). 
+In the SAP BTP Cockpit, you need to create an instance of the SAP Process Integration Runtime service with the "api" plan, the "WorkspacePackagesRead" role and the "Client Credentials" grant type. Then, create a service key for this instance of type "ClientId/Secret". Finally, you download the key to your local machine. The process is described in detail on the [SAP Help Portal](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/creating-service-instance-and-service-key-for-inbound-authentication). 
 
 # How does CPILint communicate with my SAP Cloud Integration tenant?
 
