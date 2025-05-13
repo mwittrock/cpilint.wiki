@@ -1,8 +1,8 @@
-This page describes the CPILint rules file and the individual rules supported by the tool.
+This page describes the format of the CPILint rules file and documents every rule supported by the tool.
 
 # The rules file
 
-Every time you run CPILint, you point the tool to a rules file, containing the rules you want your integration flows to comply with. The rules file is a simple XML document. Here is an example:
+Every time you run CPILint, you point the tool to an XML document called the _rules file_. This document contains the rules you want your integration flows to comply with. Here is a simple example:
 
 ```xml
 <?xml version="1.0"?>
@@ -15,7 +15,7 @@ Every time you run CPILint, you point the tool to a rules file, containing the r
 
 In this example, the rules file contains only a single rule: IflowDescriptionRequired. To comply with this rule, an integration flow must have a description.
 
-Some rules need further configuration. Here is an example of such a rule:
+Some rules need additional configuration. Here is an example of such a rule:
 
 ```xml
 <?xml version="1.0"?>
@@ -30,9 +30,36 @@ Some rules need further configuration. Here is an example of such a rule:
 
 In order to comply with this ScriptingLanguages rule, an integration flow cannot contain any JavaScript resources.
 
+# Rules file structure
+
+The rules file has the following four top-level elements:
+
+```xml
+<?xml version="1.0"?>
+<cpilint>
+    <imports>
+        <!-- Imports go here -->
+    </imports>
+    <rules>
+        <!-- Built-in rules go here -->
+    </rules>
+    <extension-rules>
+        <!-- Extension rules go here -->
+    </extension-rules>
+    <exemptions>
+        <!-- Rule exemptions go here -->
+    </exemptions>
+</cpilint>
+```
+The elements must appear in the order shown. All four elements are optional, but at least one of them must be present for the rules file to be valid. If you'd like a closer look at the XML Schema used to validate the rules file, you can find it [here](https://github.com/mwittrock/cpilint/blob/main/resources/org.cpilint/xml-schema/rules-file-schema.xsd).
+
+Also, after CPILint finishes processing the rules file and all imports, at least one rule must be present (otherwise there would be nothing to check).
+
+In the following, let's take a closer look at the four top-level elements of the rules file.
+
 # Importing rules files
 
-You can import the rules of one rules file into another rules file using the &lt;import> element. This lets you reuse, for instance, naming conventions that apply to the entire tenant, without having to duplicate them in your own rules file.
+You can import the rules of one rules file into another rules file using the &lt;imports> element. This lets you, for instance, reuse global naming conventions without having to duplicate them in your own rules file.
 
 Here is an example of importing a rules file:
 
@@ -45,9 +72,61 @@ Here is an example of importing a rules file:
 </cpilint>
 ```
 
-The &lt;imports> element can contain multiple &lt;import> child elements. The path of the rules file to import can be absolute or relative. If it's relative, CPILint will locate the file relative to the importing rules file.
+The &lt;imports> element must contain at least one &lt;import> child element. The path of the rules file to import can be absolute or relative. If it's relative, CPILint will locate the file relative to the importing rules file.
 
-A rules file can contain imports (in the &lt;imports> element), rules (in the &lt;rules> element) or both. If the &lt;imports> element is present, it must contain at least one &lt;import> child element. If the &lt;rules> element is present, it must contain at least one rule element.
+# Adding rules
+
+To apply CPILint's built-in rules, add the rules you need in the &lt;rules> element. How to configure each rule is documented in detail below. When CPILint runs, the rules file validation will make sure that your rules are set up correctly. Please note that the &lt;rules> element must contain at least one rule child element.
+
+To apply extension rules (i.e. custom rules that do not ship with CPILint), add them in the &lt;extension-rules> element. Here is an example using the sample extension rule included with CPILint:
+
+```xml
+<?xml version="1.0"?>
+<cpilint>
+    <extension-rules>
+        <iflow-name xmlns="http://example.org/cpilint/extensions">
+            <expected-name>My expected iflow name</expected-name>
+        </iflow-name>
+    <extension-rules>
+</cpilint>
+```
+
+The extension rule element name and its namespace are used to locate the correct custom code to process that extension rule. It is therefore mandatory that extension rule elements are defined in a namespace like in the above example. This is to make sure that every extension rule is identified uniquely . For this reason, the namespace should be unique to you or your organization (so please don't use the example.org domain name 🙃).
+
+Any additional configuration needed by an extension rule is validated by that extension rule's code and not by the CPILint rules file XML Schema (which, by definition, is unaware of extension rules). The XML Schema will check, though, that the &lt;extension-rules> element has at least one child element and that every extension rule element belongs to a namespace.
+
+To learn more about extension rules and how to write them, please see [[this separate wiki page|Extension-rules]].
+
+# Rule exemptions
+
+Ideally, your developer guidelines and therefore your CPILint rules should apply universally to all iflows. However, there will be cases where there is a good reason why a certain iflow cannot comply with a certain rule. Like when you can only communicate with a legacy system using an adapter, that you otherwise do not allow.
+
+An iflow that communicates with this legacy system would get flagged by CPILint every time you run your checks. This adds noise to your compliance reports in the form of issues that can safely be ignored. This is bad, because it introduces ambiguity about whether flagged issues must be acted on.
+
+The solution is to declare such exemptions in your rules file. When an iflow is exempt from a rule, CPILint does not create an issue if that iflow breaks that rule. The fact that an issue was suppressed will be written to the CPILint log file. 
+
+Exemptions are added in the &lt;exemptions> element. Here is an example:
+
+```xml
+<?xml version="1.0"?>
+<cpilint>
+    <exemptions>
+        <exemption>
+            <rule-id>some-rule-id</rule-id>
+            <iflow-id>SomeIflow</iflow-id>
+            <reason>Explain the reason for the exemption here.</reason>
+        </exemption>
+    </exemptions>
+</cpilint>
+```
+
+You can declare as many exemptions as you want within the &lt;exemptions> element. 
+
+In order for CPILint to recognize the rule that an iflow is exempt from, add the "id" attribute to the rule element and assign it an identifier. This identifier must be unique across all rules loaded by CPILint.
+
+Exemptions work with imported rules as well. When you import rules from another rules file, you can declare an exemption in the importing rules file. You can configure exemptions for extension rules in the same manner. Simply add the "id" attribute to the extension rule element and declare the exemption.
+
+If multiple iflows are exempt from the same rule for the same reason, you can add multiple &lt;iflow-id> elements within the same &lt;exemption> element.
 
 # Rules supported by CPILint
 
@@ -65,13 +144,15 @@ The rule is configured as follows:
 
 The rule checks the following adapters:
 
-* HTTP
-* OData
-* IDoc
-* SOAP
-* XI
+* Anaplan
 * AS2
 * AS4
+* HTTP
+* IDoc
+* Jira
+* OData
+* SOAP
+* XI
 
 Receiver channels that go through Cloud Connector do not trigger this rule.
 
@@ -127,10 +208,14 @@ Any adapter not listed is allowed.
 Here is the full list of adapter name values:
 
 * advancedeventmesh
+* amazondynamodb
+* amazoneventbridge
 * amqp
+* anaplan
 * ariba
 * as2
 * as4
+* azurecosmosdb
 * azurestorage
 * coupa
 * dropbox
@@ -138,8 +223,11 @@ Here is the full list of adapter name values:
 * facebook
 * ftp
 * http
+* hubspot
+* ibmmq
 * idoc
 * jdbc
+* jira
 * jms
 * kafka
 * ldap
@@ -156,6 +244,7 @@ Here is the full list of adapter name values:
 * servicenow
 * sftp
 * slack
+* smb
 * snowflake
 * soap
 * splunk
@@ -229,6 +318,7 @@ Here is the full list of adapter name values:
 * dropbox
 * ftp
 * https
+* ibmmq
 * idoc
 * jms
 * kafka
@@ -239,6 +329,7 @@ Here is the full list of adapter name values:
 * rabbitmq
 * sftp
 * slack
+* smb
 * soap
 * splunk
 * successfactors
@@ -266,11 +357,16 @@ The rule is configured as follows:
 
 The rule checks the following adapters:
 
+* Anaplan
 * AS2
 * AS4
+* AzureCosmosDB
 * OData
 * HTTP
+* HubSpot
+* IBMMQ
 * IDoc
+* Jira
 * SOAP
 * XI
 
