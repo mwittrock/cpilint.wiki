@@ -49,13 +49,17 @@ Channels:
 * rabbitmq-sender-channel.name: RabbitMQ sender channel names
 * sftp-sender-channel.name: SFTP sender channel names
 * slack-sender-channel.name: Slack sender channel names
+* smb-sender-channel.name: SMB sender channel names
 * soap-sender-channel.name: SOAP sender channel names
 * splunk-sender-channel.name: Splunk sender channel names
 * successfactors-sender-channel.name: SuccessFactors sender channel names
 * xi-sender-channel.name: XI sender channel names
 * receiver-channel.name: All receiver channel names, regardless of adapter type
 * advancedevenmesh-receiver-channel.name: Advanced Event Mesh receiver channel names
+* amazondynamodb-receiver-channel.name: AmazonDynamoDB receiver channel names
+* amazoneventbridge-receiver-channel.name: AmazonEventBridge receiver channel names
 * amqp-receiver-channel.name: AMQP receiver channel names
+* anaplan-receiver-channel.name: Anaplan receiver channel names
 * ariba-receiver-channel.name: Ariba receiver channel names
 * as2-receiver-channel.name: AS2 receiver channel names
 * as4-receiver-channel.name: AS4 receiver channel names
@@ -66,8 +70,10 @@ Channels:
 * facebook-receiver-channel.name: Facebook receiver channel names
 * ftp-receiver-channel.name: FTP receiver channel names
 * http-receiver-channel.name: HTTP receiver channel names
+* hubspot-receiver-channel.name: HubSpot receiver channel names
 * idoc-receiver-channel.name: IDoc receiver channel names
 * jdbc-receiver-channel.name: JDBC receiver channel names
+* jira-receiver-channel.name: Jira receiver channel names
 * jms-receiver-channel.name: JMS receiver channel names
 * kafka-receiver-channel.name: Kafka receiver channel names
 * ldap-receiver-channel.name: LDAP receiver channel names
@@ -84,6 +90,7 @@ Channels:
 * servicenow-receiver-channel.name: ServiceNow receiver channel names
 * sftp-receiver-channel.name: SFTP receiver channel names
 * slack-receiver-channel.name: Slack receiver channel names
+* smb-receiver-channel.name: SMB receiver channel names
 * snowflake-receiver-channel.name: Snowflake receiver channel names
 * soap-receiver-channel.name: SOAP receiver channel names
 * splunk-receiver-channel.name: Splunk receiver channel names
