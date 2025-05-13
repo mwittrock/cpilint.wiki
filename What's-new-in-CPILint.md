@@ -1,5 +1,31 @@
 This page lists the changes, new features and fixes introduced with each new version of CPILint.
 
+# Version 1.1.0 (released May 13th, 2025)
+
+## New features
+
+With the extension rules feature, CPILint now supports adding your own custom rules.
+
+You can now declare that certain iflows are exempt from certain rules, thereby removing noise from CPILint's output.
+
+The new -unpacked-files command-line option lets you check unzipped iflows locally. This is convenient for running CPILint in CI/CD pipelines.
+
+## Fixes
+
+The source code archive included in the CPILint release (created in the Ant "release" target) missed a small number of files. This did not impact compiling CPILint locally, but has been fixed in this release.
+
+When running CPILint in basic authentication mode, a wrong username and password combination would result in a misleading error message. This has been fixed.
+
+## Compatibility changes
+
+CPILint now requires a Java 17 runtime.
+
+The package structure of the Java source code has been updated. All packages now begin with org.cpilint instead of dk.mwittrock.cpilint. If you use the launch scripts to run CPILint, this change has no impact for you. However, if you reference any CPILint classes directly (if, for instance, you run CPILint on a platform for which there is no launch script) you need to update the class names accordingly. 
+
+## Other updates
+
+When CPILint has information about which package an iflow belongs to, it will display it when an issue about that iflow is detected. This helps locate the iflow in question.
+
 # Version 1.0.5 (released August 29th, 2024)
 
 ## New features
